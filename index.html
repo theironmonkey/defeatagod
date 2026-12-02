@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#181112">
+<meta name="theme-color" content="#17102C">
 <title>Defeat a God | Tabletop Companion</title>
 <style>
-:root { color-scheme:dark; --bg:#181112; --panel:#21181a; --line:#523a36; --ink:#fff2db; --muted:#d2bbb0; --gold:#f7c57e; --rose:#ffb3a4; }
+:root { color-scheme:dark; --bg:#17191D; --panel:#22242A; --line:#454052; --ink:#EDE9F5; --muted:#B9B4C8; --gold:#C5B2F0; --rose:#F0A4B5; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-body { margin:0; min-width:300px; background:var(--bg); color:var(--ink); font: 16px/1.5 system-ui,sans-serif; }
-header { background:radial-gradient(ellipse at 77% -90%, #ad6636 0%, #492026 47%, transparent 78%), linear-gradient(110deg,#2f181e,#241517); border-bottom:1px solid var(--line); }
+body { margin:0; min-width:300px; background:linear-gradient(90deg,var(--bg) calc(50% - 46rem),#512D77 50%,var(--bg) calc(50% + 46rem)); min-height:100vh; color:var(--ink); font: 16px/1.5 system-ui,sans-serif; }
+header { background:none; border-bottom:1px solid var(--line); }
 .wrap { width:min(100% - 32px, 2240px); margin:auto; }
 header .wrap { padding:20px 0 22px; }
 h1,h2,h3 { font-family:Georgia,serif; font-weight:normal; line-height:1.1; margin:0; }
-h1 { font-size:clamp(2.7rem,6vw,5rem); letter-spacing:-.045em; }
+h1 { font-size:clamp(2.7rem,6vw,5rem); letter-spacing:-.045em; color:var(--gold); }
 h2 { font-size:1.65rem; }
 h3 { font-size:1.25rem; overflow-wrap:anywhere; }
 p { margin:.45rem 0 0; }
 header p, .muted { color:var(--muted); }
 .row,.controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-button, input, select { font:inherit; border:1px solid var(--line); background:#2e2022; color:var(--ink); border-radius:7px; padding:8px 12px; }
+button, input, select { font:inherit; border:1px solid var(--line); background:#1C1E23; color:var(--ink); border-radius:7px; padding:8px 12px; }
 button { cursor:pointer; }
 button:hover:not(:disabled) { border-color:var(--gold); }
 button:disabled { opacity:.45; cursor:default; }
 :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-.primary { background:var(--gold); color:#271516; border-color:var(--gold); font-weight:700; }
+.primary { background:#49366B; color:#EDE9F5; border-color:var(--gold); font-weight:700; }
 main { padding:20px 0 36px; }
 .panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:17px; min-width:0; }
 .turn { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,30%); gap:16px; }
@@ -40,7 +40,7 @@ main { padding:20px 0 36px; }
 .between { justify-content:space-between; }
 .revelers { font-weight:700; color:var(--gold); }
 .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr)); gap:10px; margin-top:12px; }
-.card { background:#302124; border:1px solid var(--line); border-radius:8px; padding:12px; display:grid; align-content:start; gap:10px; }
+.card { background:#1C1E23; border:1px solid var(--line); border-radius:8px; padding:12px; display:grid; align-content:start; gap:10px; }
 .card img { width:100%; max-height:300px; object-fit:contain; border-radius:7px; }
 .table-top { display:grid; gap:16px; margin-bottom:16px; }
 .table-top > .hero-panel { margin-top:0; }
@@ -52,15 +52,15 @@ main { padding:20px 0 36px; }
 .hero-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,195px),1fr)); gap:12px; margin-top:12px; }
 .hero-choice { display:flex; flex-direction:column; gap:7px; text-align:left; padding:8px; font-size:1rem; font-weight:600; min-width:0; overflow-wrap:anywhere; }
 .hero-choice img { width:100%; aspect-ratio:5 / 7; object-fit:contain; border-radius:5px; }
-.hero-choice:disabled { opacity:1; cursor:default; border-color:#38282a; }
-.hero-choice[aria-pressed="true"] { border-color:var(--gold); background:#463125; }
+.hero-choice:disabled { opacity:1; cursor:default; border-color:#34313E; }
+.hero-choice[aria-pressed="true"] { border-color:var(--gold); background:#38294F; }
 .hero-status { color:var(--gold); }
 .hero-actions { margin-top:12px; }
 .hero-active { grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),195px)); }
 .hero-active .card.tapped img { transform:rotate(90deg) scale(.71); }
 .grave-preview { width:76px; }
 .grave-preview img { display:block; width:100%; border-radius:5px; }
-.card.boss { background:#382526; border-color:#966847; }
+.card.boss { background:#29223B; border-color:#8D78B8; }
 .card.tapped { border-style:dashed; }
 .compact { padding:5px 8px; font-size:.875rem; }
 .life { width:8ch; padding:5px 8px; color:var(--gold); font-weight:bold; min-width:3ch; text-align:center; font-variant-numeric:tabular-nums; }
@@ -75,7 +75,7 @@ summary { cursor:pointer; color:var(--gold); font-size:1.1rem; font-weight:700; 
 summary .muted { float:right; font-size:0.9rem; font-weight:400; }
 .status { color:var(--rose); }
 dialog { width:min(calc(100% - 24px),530px); color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
-dialog::backdrop { background:#100a0bd9; }
+dialog::backdrop { background:#100B1AD9; }
 dialog label { display:grid; gap:4px; margin:12px 0; }
 @media(max-width:800px) { .wrap { width:calc(100% - 24px); } }
 @media(max-width:540px) {
@@ -84,6 +84,54 @@ dialog label { display:grid; gap:4px; margin:12px 0; }
 }
 #card-preview { position:fixed; z-index:100; pointer-events:none; width:min(400px,42vw,65vh); margin:0; filter:drop-shadow(0 8px 20px #000b); }
 #card-preview img { display:block; width:100%; max-height:calc(100vh - 16px); object-fit:contain; border-radius:4.5%; }
+
+#setup { grid-column:1 / -1; }
+#new-game { gap:10px; margin-top:10px; }
+#new-game label { display:grid; gap:4px; color:var(--muted); }
+#start-life { width:6.3rem; }
+.hero-picker { width:100%; margin:0; padding:0; border:0; min-width:0; }
+.hero-picker legend { font:700 1.13rem Georgia,serif; padding:0; }
+#hero-choices { grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr)); gap:.65rem; margin-top:.65rem; }
+.hero-choice { padding:.45rem; font-size:.9rem; font-weight:650; gap:.4rem; }
+.hero-choice:disabled { opacity:.45; cursor:default; }
+.hero-choice[aria-pressed="true"] { box-shadow:inset 0 0 0 1px var(--gold); }
+.hero-status { font-size:.82rem; }
+@media(min-width:1000px) { .table-top { grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:stretch; } .table-top.heroes-locked { grid-template-columns:minmax(0,1fr) minmax(0,2fr); } .heroes-locked .turn { grid-template-columns:minmax(0,1fr) minmax(250px,30%); } .heroes-locked .turn-life { border-top:0; padding-top:0; border-left:1px solid var(--line); padding-left:16px; } }
+/* Match Battle the Horde's active Heroes layout. */
+.table-top { gap:1rem; }
+.hero-panel { padding:1.1rem; }
+.hero-active { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; margin-top:.7rem; align-items:start; }
+.hero-active .card { min-width:0; padding:.75rem; gap:0; border-left:4px solid var(--gold); border-radius:.4rem; }
+.hero-active .card img { display:block; width:100%; height:auto; aspect-ratio:488/680; max-height:none; object-fit:contain; margin-bottom:.7rem; }
+.hero-active .card h3 { font-size:1.13rem; font-weight:700; margin:0 0 .7rem; }
+.hero-active .card .muted { font-size:.88rem; margin:.45rem 0; }
+.hero-active .card button { font-size:.85rem; min-height:2.25rem; padding:.25rem .45rem; justify-self:start; }
+@media(min-width:771px) { .table-top.heroes-locked { grid-template-columns:repeat(12,minmax(0,1fr)); align-items:stretch; } .heroes-locked > .hero-panel { grid-column:span 4; } .heroes-locked > .turn { grid-column:span 8; } }
+
+/* Equal-height selected Heroes, with aligned status and controls. */
+#active-heroes { align-items:stretch; }
+#active-heroes > .card { grid-template-rows:auto minmax(2.2em,1fr) auto auto; align-content:stretch; }
+#active-heroes > .card > h3 { min-height:2.2em; overflow-wrap:anywhere; }
+
+/* Starting life separators in Game setup. */
+#setup .setup-life{border-left:1px solid var(--line);border-right:1px solid var(--line);padding-inline:16px;align-self:stretch;align-content:center}
+
+/* Shared typography across the three challenge trackers. */
+body { font:16px/1.5 system-ui,sans-serif; }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:400; line-height:1.1; }
+h1 { font-size:clamp(2.7rem,6vw,5rem); letter-spacing:-.045em; }
+h2 { font-size:1.65rem; }
+h3 { font-size:1.25rem; overflow-wrap:anywhere; }
+.card h3 { font-size:1.25rem; font-weight:400; }
+#active-heroes .card h3 { font-size:1.13rem; font-weight:700; }
+summary { font-size:1.1rem; font-weight:700; }
+.hero-picker legend { font:700 1.13rem Georgia,serif; }
+.hero-choice { font-size:.9rem; font-weight:650; }
+.primary { font-weight:700; }
+#phase,#outcome,#revealMsg { font-weight:400; }
+/* Selected Hero count, visible only when collapsed. */
+.collapsed-hero-count{float:right;color:var(--muted);font-size:.9rem;font-weight:400;margin-left:.5rem}
+details[open] > summary > .collapsed-hero-count{display:none}
 </style>
 </head>
 <body>
@@ -92,16 +140,20 @@ dialog label { display:grid; gap:4px; margin:12px 0; }
 </div></header>
 <main class="wrap">
 <div class="table-top" id="table-top">
-<details class="panel hero-panel" open>
-<summary id="hero-summary"><span id="hero-title">Choose Heroes</span> <span class="muted" id="hero-count" role="status"></span></summary>
-<p class="muted" id="hero-hint">Choose up to three different Hero cards to bring to the table.</p>
-<div class="hero-grid" id="hero-choices" role="group" aria-label="Hero cards" aria-describedby="hero-hint"></div>
-<div class="hero-actions" id="hero-actions">
-<button class="primary" type="button" data-action="hero-lock">Lock in Heroes</button>
-</div>
-<div class="hero-grid hero-active" id="active-heroes" aria-label="Selected Hero cards" hidden></div>
-<p class="muted" id="no-heroes" hidden>No heroes selected.</p>
-</details>
+<section class="panel" id="setup">
+<h2>Game setup</h2>
+<form id="new-game" class="row">
+<label>Starting Rollicking Throngs<select id="difficulty"><option value="1">1 · Easier</option><option value="2" selected>2 · Standard</option><option value="3">3 · Harder</option></select></label>
+<label class="setup-life">Starting life<input type="number" id="start-life" min="1" max="999" value="20" required></label>
+<p class="muted">60-card Xenagos deck · shuffled at the start of each game</p>
+<fieldset class="hero-picker" aria-describedby="hero-count"><legend>Choose Heroes</legend>
+<p class="muted" id="hero-count" role="status">0 of 3 selected · optional</p>
+<div class="hero-grid" id="hero-choices" role="group" aria-label="Hero cards"></div></fieldset>
+<button class="primary" type="submit">Start game</button>
+</form></section>
+<details class="panel hero-panel" open><summary>Heroes <span class="collapsed-hero-count" id="collapsed-hero-count">0 Heroes selected</span></summary>
+<div class="hero-grid hero-active" id="active-heroes" aria-label="Selected Hero cards"></div>
+<p class="muted" id="no-heroes">No heroes selected.</p></details>
 <section class="panel turn" aria-labelledby="turn-title">
 <div>
 <h2 id="turn-title"></h2><p class="muted" id="turn-note"></p>
@@ -153,17 +205,7 @@ dialog label { display:grid; gap:4px; margin:12px 0; }
 <p><a style="color:var(--gold)" href="https://mtgpl.readthedocs.io/en/latest/JOU_god.html" target="_blank" rel="noopener">Full challenge rules reference ↗</a></p>
 </details>
 </main>
-<dialog id="setup">
-<form id="new-game">
-<h2>New game</h2>
-<label>Starting Rollicking Throngs
-<select id="difficulty"><option value="1">1 · Easier</option><option value="2" selected>2 · Standard</option><option value="3">3 · Harder</option></select>
-</label>
-<label>Starting life per player <input type="number" id="start-life" min="1" max="999" value="20" required></label>
-<p class="muted">Starting a new game replaces the current table. You can undo it.</p>
-<div class="row"><button class="primary" type="submit">Start game</button><button type="button" data-action="cancel">Cancel</button></div>
-</form>
-</dialog>
+
 <div id="card-preview" hidden aria-hidden="true"><img alt="" referrerpolicy="no-referrer"></div>
 <script>
 "use strict";
@@ -217,13 +259,15 @@ function newTable(throngs = 2, life = 20, heroes = []) {
 }
 let table = newTable();
 let history = [];
+let setupOpen = true;
+let draftHeroes = [];
 try {
   const saved = JSON.parse(localStorage.getItem(saveKey));
-  if (saved?.table?.field && Array.isArray(saved.history)) ({table, history} = saved);
+  if (saved?.table?.field && Array.isArray(saved.history)) { ({table, history} = saved); setupOpen = saved.setupOpen ?? !table.heroesLocked; draftHeroes = saved.draftHeroes ?? (setupOpen ? [...(table.heroes ?? [])] : []); }
 } catch { /* A fresh table also works when browser storage is unavailable. */ }
 
 function save() {
-  try { localStorage.setItem(saveKey, JSON.stringify({table, history})); } catch {}
+  try { localStorage.setItem(saveKey, JSON.stringify({table, history, setupOpen, draftHeroes})); } catch {}
 }
 function change(message, edit, refresh = render) {
   history.push(structuredClone(table));
@@ -284,17 +328,18 @@ function heroArt(tile, name) {
 }
 
 function renderHeroes() {
-  const selected = table.heroes ?? [];
-  $("hero-count").textContent = selected.length + " of " + heroLimit + " selected";
-  const locked = Boolean(table.heroesLocked);
+  const selected = setupOpen ? draftHeroes : (table.heroes ?? []);
+  $("hero-count").textContent = selected.length + " of " + heroLimit + " selected · optional";
+  const locked = !setupOpen;
+  $("setup").hidden = locked;
+  document.querySelector(".stack").hidden = !locked;
+  document.querySelector(".hero-panel").hidden = !locked;
+  document.querySelector(".turn").hidden = !locked;
   $("table-top").classList.toggle("heroes-locked", locked);
-  $("hero-title").textContent = locked ? "Heroes" : "Choose Heroes";
-  $("hero-hint").hidden = locked;
-  $("hero-actions").hidden = locked;
-  $("no-heroes").hidden = !locked || selected.length > 0;
+  $("collapsed-hero-count").textContent = (locked ? selected.length : 0) + " Heroes selected";
+  $("no-heroes").hidden = locked && selected.length > 0;
   const picker = $("hero-choices");
   const activeCards = $("active-heroes");
-  picker.hidden = locked;
   activeCards.hidden = !locked;
   if (locked) {
     activeCards.replaceChildren(...selected.map((name, index) => {
@@ -328,6 +373,9 @@ function renderHeroes() {
 }
 
 function render() {
+  for (const control of document.querySelectorAll('main button, main input, main select')) {
+    if (control.dataset.setupDisabled) { control.disabled = false; delete control.dataset.setupDisabled; }
+  }
   renderHeroes();
   const focused = document.activeElement?.dataset;
   const focusAction = focused?.action;
@@ -472,7 +520,16 @@ function render() {
     row.append(element("span", "Player " + (idx + 1)), controls);
     return row;
   }));
+  for (const control of document.querySelectorAll('main button, main input, main select')) {
+    if (!control.closest('#setup') && control.dataset.action !== 'setup') {
+      if (setupOpen && !control.disabled) { control.disabled = true; control.dataset.setupDisabled = "1"; }
+    }
+  }
+  document.querySelector('button[data-action="setup"]').disabled = setupOpen;
+  $("next").disabled = setupOpen;
+  $("turn-title").textContent = setupOpen ? "Ready to start" : $("turn-title").textContent;
   renderLog();
+  if (setupOpen) $("undo").disabled = true;
   if (focusAction && focusId !== undefined) {
     document.querySelector(`button[data-action="${focusAction}"][data-id="${focusId}"]:not(:disabled)`)?.focus({preventScroll:true});
   }
@@ -489,19 +546,15 @@ function placeCastCard(revealed) {
   else table.field.push(castCard);
 }
 
+function actionBlocked(control) { return !control.closest("#setup"); }
 document.addEventListener("click", event => {
   const control = event.target.closest("button[data-action]");
-  if (!control) return;
+  if (!control || control.disabled || (setupOpen && actionBlocked(control))) return;
   const {action} = control.dataset;
   const id = Number(control.dataset.id);
   const card = table.field.find(item => item.id === id);
   const buried = table.grave.find(item => item.id === id);
   switch (action) {
-    case "hero-lock":
-      if (table.heroesLocked) break;
-      change("Hero selection locked.", () => { table.heroesLocked = true; });
-      $("hero-summary").focus();
-      break;
     case "hero-tap": {
       const name = table.heroes?.[id];
       if (!table.heroesLocked || !name) break;
@@ -513,23 +566,19 @@ document.addEventListener("click", event => {
       break;
     }
     case "hero": {
-      if (table.heroesLocked) break;
+      if (!setupOpen) break;
       const name = heroCardNames[id];
-      const selected = table.heroes ?? [];
       if (!name) break;
-      if (selected.includes(name)) {
-        change("Removed " + name + " from the selected Heroes.", () => {
-          table.heroes = selected.filter(hero => hero !== name);
-        });
-      } else if (selected.length < heroLimit) {
-        change("Selected " + name + " as a Hero.", () => {
-          table.heroes = [...selected, name];
-        });
-      }
+      if (draftHeroes.includes(name)) draftHeroes = draftHeroes.filter(hero => hero !== name);
+      else if (draftHeroes.length < heroLimit) draftHeroes.push(name);
+      save(); renderHeroes();
       break;
     }
     case "setup":
-      $("setup").showModal();
+      if (!confirm("Clear this game and return to setup?")) break;
+      setupOpen = true; draftHeroes = [];
+      $("difficulty").value = "2"; $("start-life").value = "20";
+      save(); render(); window.scrollTo(0,0);
       break;
     case "reveal":
       if (!table.deck?.length) break;
@@ -546,9 +595,9 @@ document.addEventListener("click", event => {
       });
       break;
     }
-    case "cancel": $("setup").close(); break;
+
     case "undo":
-      if (history.length) { table = history.pop(); save(); render(); }
+      if (history.length) { table = history.pop(); setupOpen = !table.heroesLocked; draftHeroes = setupOpen ? [...(table.heroes ?? [])] : []; save(); render(); }
       break;
     case "next": {
       const playerTurn = table.side === "Players";
@@ -609,7 +658,7 @@ document.addEventListener("click", event => {
 
 $("physical-reveal").addEventListener("submit", event => {
   event.preventDefault();
-  if (table.deckText) return;
+  if (setupOpen || table.deckText) return;
   const pool = physicalRemaining().flatMap(([name, copies, kind]) =>
     kind === "boss" ? [] : Array(copies).fill({name, kind}));
   if (!pool.length) return;
@@ -622,11 +671,12 @@ $("physical-reveal").addEventListener("submit", event => {
 
 $("new-game").addEventListener("submit", event => {
   event.preventDefault();
+  if (!setupOpen) return;
+  setupOpen = false;
   change("Ready for the first player turn.", () => {
-    table = newTable(Number($("difficulty").value),
-      Number($("start-life").value), table.heroes ?? []);
+    table = newTable(Number($("difficulty").value), Number($("start-life").value), draftHeroes);
+    table.heroesLocked = true;
   });
-  $("setup").close();
 });
 const cardPreview = $("card-preview");
 const previewImage = cardPreview.querySelector("img");
