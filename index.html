@@ -132,6 +132,35 @@ summary { font-size:1.1rem; font-weight:700; }
 /* Selected Hero count, visible only when collapsed. */
 .collapsed-hero-count{float:right;color:var(--muted);font-size:.9rem;font-weight:400;margin-left:.5rem}
 details[open] > summary > .collapsed-hero-count{display:none}
+
+/* Shared Game setup geometry across all three challenge trackers. */
+#setup { padding:17px; }
+#setup > h2 { margin:0; }
+#setup > form, #setup > .setup-options { margin:10px 0 0; }
+#setup > form { display:grid; gap:16px; }
+#setup .setup-options { display:grid; grid-template-columns: 220px 140px minmax(0,1fr); gap:16px; align-items:center; }
+#setup .setup-options > label { display:grid; gap:4px; margin:0; min-width:0; align-content:center; }
+#setup .setup-options > p { margin:0; color:var(--muted); }
+#setup .setup-life { padding-inline:16px; align-self:stretch; }
+#setup .setup-options input, #setup .setup-options select, #setup .setup-options button, #setup .primary { font:inherit; min-height:41px; padding:7px 11px; border-radius:7px; }
+#setup .setup-options select { width:100%; }
+#setup .setup-life input { width:100%; }
+#setup #drawCount { width:5rem; }
+#setup .setup-options .row { gap:8px; flex-wrap:nowrap; }
+#setup .hero-picker { margin:0; padding:0; }
+#setup > .hero-picker { margin-top:16px; }
+#setup .hero-picker p { margin:7px 0 0; color:var(--muted); }
+#setup #heroChoices, #setup #hero-choices { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr)); gap:10px; margin-top:10px; }
+#setup .hero-choice { display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:7px; min-width:0; min-height:0; text-align:left; font-size:.9rem; font-weight:650; line-height:1.5; overflow-wrap:anywhere; border-radius:7px; }
+#setup .hero-choice > img, #setup .hero-choice > .card-art { display:block; width:100%; aspect-ratio:488/680; object-fit:contain; margin:0; border-radius:5px; }
+#setup .hero-choice > .card-art img { border-radius:5px; }
+#setup .hero-choice > :last-child { display:block !important; min-height:1.5em; font-size:.82rem; color:var(--gold,var(--ember)); }
+#setup .hero-choice > :last-child[hidden] { visibility:hidden; }
+#setup .primary { justify-self:start; font-weight:700; }
+#setup > .setup-actions { margin:16px 0 0; }
+@media(max-width:650px) { #setup .setup-options { grid-template-columns:minmax(0,1fr) 140px; gap:10px; } #setup .setup-options > p { grid-column:1/-1; } #setup .setup-life { border-right:0; padding-right:0; } }
+@media(max-width:390px) { #setup .setup-options { grid-template-columns:1fr; } #setup .setup-life { border:0; padding:0; } }
+
 </style>
 </head>
 <body>
@@ -142,11 +171,11 @@ details[open] > summary > .collapsed-hero-count{display:none}
 <div class="table-top" id="table-top">
 <section class="panel" id="setup">
 <h2>Game setup</h2>
-<form id="new-game" class="row">
+<form id="new-game" class="row"><div class="setup-options">
 <label>Starting Rollicking Throngs<select id="difficulty"><option value="1">1 · Easier</option><option value="2" selected>2 · Standard</option><option value="3">3 · Harder</option></select></label>
 <label class="setup-life">Starting life<input type="number" id="start-life" min="1" max="999" value="20" required></label>
 <p class="muted">60-card Xenagos deck · shuffled at the start of each game</p>
-<fieldset class="hero-picker" aria-describedby="hero-count"><legend>Choose Heroes</legend>
+</div><fieldset class="hero-picker" aria-describedby="hero-count"><legend>Choose Heroes</legend>
 <p class="muted" id="hero-count" role="status">0 of 3 selected · optional</p>
 <div class="hero-grid" id="hero-choices" role="group" aria-label="Hero cards"></div></fieldset>
 <button class="primary" type="submit">Start game</button>
@@ -196,14 +225,16 @@ details[open] > summary > .collapsed-hero-count{display:none}
 </div>
 <details class="panel">
 <summary>Challenge quick reference</summary>
-<ul>
-<li>Start with Xenagos Ascended and two Rollicking Throngs. Use one Throng for an easier game or three for a harder game. The starting Throngs skip their entrance triggers.</li>
-<li>Players may begin with up to three different Hero cards. Direct attacks at individual Revelers or at Xenagos.</li>
-<li>At the start of Xenagos’s first main phase, reveal the top two physical cards, then cast them. Resolve card effects at the table. Xenagos and the Revelers attack when instructed by a card.</li>
-<li>Xenagos can leave only after the last Reveler leaves. His departure wins the challenge for the players.</li>
-</ul>
-<p><a style="color:var(--gold)" href="https://mtgpl.readthedocs.io/en/latest/JOU_god.html" target="_blank" rel="noopener">Full challenge rules reference ↗</a></p>
-</details>
+<ol class="list">
+  <li><strong>Set up.</strong> Choose zero to three distinct Hero cards. Begin with Xenagos Ascended and two Rollicking Throngs; use one Throng for easier or three for harder. Shuffle the remaining deck. Starting Throngs do not trigger their entrance abilities.</li>
+  <li><strong>Take your turn.</strong> Your creatures may attack Xenagos or individual Revelers directly. Spells and abilities may target Xenagos as if he were a player.</li>
+  <li><strong>Take Xenagos’s turn.</strong> At the beginning of his first main phase, reveal and cast the top two cards of his library. Resolve their effects at the table, including additional reveals from newly entering Rollicking Throngs.</li>
+  <li><strong>Resolve combat and rewards.</strong> Xenagos and his Revelers attack only when card abilities instruct them to do so. Apply any Hero’s Rewards when Revelers leave the battlefield.</li>
+  <li><strong>Apply special rules.</strong> Make decisions for Xenagos. Disregard instructions to draw, discard or do anything impossible. Redirect his permanents to his graveyard if they would go somewhere other than his library or graveyard.</li>
+  <li><strong>Win or lose.</strong> Xenagos cannot leave while any Reveler remains. Players win when he leaves the battlefield. You lose at zero or negative life, or when required to draw from an empty library.</li>
+</ol>
+<p><a style="color:var(--gold)" href="https://mtg.wiki/page/Defeat_a_God" target="_blank" rel="noopener noreferrer">Full challenge rules on MTG Wiki</a></p>
+<p><a style="color:var(--gold)" href="https://scryfall.com/sets/tdag" target="_blank" rel="noopener noreferrer">Browse the full set on Scryfall</a></p></details>
 </main>
 
 <div id="card-preview" hidden aria-hidden="true"><img alt="" referrerpolicy="no-referrer"></div>
@@ -292,17 +323,6 @@ function button(label, action, id, accessibleLabel) {
   node.dataset.id = id;
   if (accessibleLabel) node.setAttribute("aria-label", accessibleLabel);
   return node;
-}
-
-function scryfallLink(name) {
-  const link = element("a", "Scryfall ↗");
-  link.style.color = "var(--gold)";
-  const card = challengeCards.find(([printed]) => cardKey(printed) === cardKey(name));
-  link.href = "https://scryfall.com/card/tdag/" + card[3];
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.setAttribute("aria-label", "View " + name + " on Scryfall");
-  return link;
 }
 
 function appendArt(tile, card) {
@@ -400,7 +420,7 @@ function render() {
       const entry = element("article", undefined, "card");
       entry.append(element("h3", name));
       appendArt(entry, {name});
-      entry.append(scryfallLink(name), element("p", "", "muted"));
+      entry.append(element("p", "", "muted"));
       $("deck-list").append(entry);
     }
     $("deck-list").children[index].lastElementChild.textContent =
@@ -415,7 +435,6 @@ function render() {
     const tile = element("article", undefined, "card");
     tile.append(element("h3", card.name));
     appendArt(tile, card);
-    if (!custom) tile.append(scryfallLink(card.name));
     tile.append(element("p", card.kind, "muted"),
       button(custom ? "Cast" : "Record cast", "cast", card.id, "Record cast of " + card.name));
     return tile;
@@ -447,8 +466,6 @@ function render() {
     controls.append(move);
     tile.append(element("h3", card.name));
     appendArt(tile, card);
-    const listed = challengeCards.find(([name]) => cardKey(name) === cardKey(card.name));
-    if (listed) tile.append(scryfallLink(listed[0]));
     if (creature) tile.append(element("div", state + " · " + card.damage + " damage", "muted"));
     tile.append(controls);
     return tile;
@@ -465,9 +482,8 @@ function render() {
       const preview = element("div", undefined, "grave-preview");
       appendArt(preview, card);
       row.prepend(preview);
-      row.append(scryfallLink(listed[0]));
     }
-    if (card.art) {
+    if (card.art && !/scryfall\.(?:com|io)(?:[/:]|$)/i.test(card.art)) {
       const link = element("a", "View card image");
       link.href = card.art;
       link.target = "_blank";
