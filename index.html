@@ -551,7 +551,7 @@ function render() {
   $("turn-title").textContent = "Round " + table.round + " · " + (table.side === "Players" ? "Players’ turn" : "Xenagos’s turn");
   $("turn-note").textContent = table.side === "Players"
     ? "Track the battlefield and resolve effects with your physical cards."
-    : "First main phase: reveal two cards, then cast them at the table.";
+    : "First main phase: <b>reveal two cards</b>, then cast them at the table.";
   const custom = Boolean(table.deckText);
   const remaining = table.deck?.length ?? 0;
   const physical = physicalRemaining();
