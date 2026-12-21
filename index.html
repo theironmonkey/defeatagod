@@ -13,7 +13,7 @@ body { margin:0; min-width:300px; background:linear-gradient(90deg,var(--bg) cal
 header { background:none; border-bottom:1px solid var(--line); }
 .wrap { width:min(100% - 32px, 2240px); margin:auto; }
 header .wrap { padding:20px 0 22px; }
-h1,h2,h3 { font-family:Georgia,serif; font-weight:normal; line-height:1.1; margin:0; }
+h1,h2,h3 { font-family:system-ui,sans-serif; font-weight:normal; line-height:1.1; margin:0; }
 h1 { font-size:clamp(2.7rem,6vw,5rem); letter-spacing:-.045em; color:var(--gold); }
 h2 { font-size:1.65rem; }
 h3 { font-size:1.25rem; overflow-wrap:anywhere; }
@@ -57,7 +57,7 @@ main { padding:20px 0 36px; }
 .hero-status { color:var(--gold); }
 .hero-actions { margin-top:12px; }
 .hero-active { grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),195px)); }
-.hero-active .card.tapped img { transform:rotate(90deg) scale(.71); }
+.hero-active .card.tapped img { transform:rotate(90deg); }
 .grave-preview { width:76px; }
 .grave-preview img { display:block; width:100%; border-radius:5px; }
 .card.boss { background:#29223B; border-color:#8D78B8; }
@@ -90,7 +90,7 @@ dialog label { display:grid; gap:4px; margin:12px 0; }
 #new-game label { display:grid; gap:4px; color:var(--muted); }
 #start-life { width:6.3rem; }
 .hero-picker { width:100%; margin:0; padding:0; border:0; min-width:0; }
-.hero-picker legend { font:700 1.13rem Georgia,serif; padding:0; }
+.hero-picker legend { font:700 1.13rem system-ui,sans-serif; padding:0; }
 #hero-choices { grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr)); gap:.65rem; margin-top:.65rem; }
 .hero-choice { padding:.45rem; font-size:.9rem; font-weight:650; gap:.4rem; }
 .hero-choice:disabled { opacity:.45; cursor:default; }
@@ -118,14 +118,14 @@ dialog label { display:grid; gap:4px; margin:12px 0; }
 
 /* Shared typography across the three challenge trackers. */
 body { font:16px/1.5 system-ui,sans-serif; }
-h1,h2,h3 { font-family:Georgia,serif; font-weight:400; line-height:1.1; }
+h1,h2,h3 { font-family:system-ui,sans-serif; font-weight:400; line-height:1.1; }
 h1 { font-size:clamp(2.7rem,6vw,5rem); letter-spacing:-.045em; }
 h2 { font-size:1.65rem; }
 h3 { font-size:1.25rem; overflow-wrap:anywhere; }
 .card h3 { font-size:1.25rem; font-weight:400; }
 #active-heroes .card h3 { font-size:1.13rem; font-weight:700; }
 summary { font-size:1.1rem; font-weight:700; }
-.hero-picker legend { font:700 1.13rem Georgia,serif; }
+.hero-picker legend { font:700 1.13rem system-ui,sans-serif; }
 .hero-choice { font-size:.9rem; font-weight:650; }
 .primary { font-weight:700; }
 #phase,#outcome,#revealMsg { font-weight:400; }
@@ -164,6 +164,142 @@ details[open] > summary > .collapsed-hero-count{display:none}
 
 /* Center page title and subtitle. */
 header { text-align: center; }
+
+/* Stack round and challenge deck beside Heroes, with matching outer edges. */
+.turn-deck { display:grid; grid-template-rows:auto 1fr; gap:16px; min-width:0; }
+.turn-deck > .panel { min-width:0; }
+.turn-deck #revealed:empty { display:none; }
+.turn-deck #physical-reveal { margin-top:10px; }
+@media(min-width:771px) {
+  .heroes-locked > .turn-deck { grid-column:span 8; }
+  .heroes-locked .turn { grid-template-columns:minmax(0,1fr) minmax(0,30%); }
+  .heroes-locked .turn-life { border-top:0; padding-top:0; border-left:1px solid var(--line); padding-left:16px; }
+}
+@media(min-width:771px) and (max-width:1100px) {
+  .heroes-locked .turn { grid-template-columns:minmax(0,1fr); }
+  .heroes-locked .turn-life { border-left:0; padding-left:0; border-top:1px solid var(--line); padding-top:12px; }
+}
+
+/* Compact gameplay dashboard; setup keeps its original dimensions. */
+body.game-active { line-height:1.35; }
+.game-active header .wrap { padding:8px 0 10px; }
+.game-active header h1 { font-size:clamp(2rem,3vw,2.5rem); }
+.game-active header p { display:none; }
+.game-active main { padding:10px 0 16px; }
+.game-active .panel { padding:10px 12px; border-radius:10px; }
+.game-active .table-top, .game-active .stack, .game-active .turn-deck { gap:10px; }
+.game-active .table-top { margin-bottom:10px; }
+.game-active h2 { font-size:1.3rem; }
+.game-active h3 { font-size:1.05rem; }
+.game-active p { margin-top:4px; }
+.game-active summary { font-size:1rem; }
+.game-active .controls, .game-active .row { gap:6px; }
+.game-active button { padding:5px 9px; }
+.game-active .compact { padding:4px 8px; font-size:.85rem; min-height:28px; }
+.game-active .cards { gap:8px; margin-top:8px; }
+.game-active .card { padding:8px; gap:5px; }
+.game-active .card h3 { font-size:1rem; }
+.game-active .card .muted { font-size:.85rem; }
+.game-active .turn { gap:12px; }
+.game-active .turn > div > .controls { margin-top:7px; }
+.game-active .turn-life { padding-left:12px; }
+.game-active .player { padding:5px 0; }
+.game-active .life { width:6ch; padding:3px 5px; }
+.game-active .turn-deck > .panel { min-width:0; }
+.game-active .turn-deck { grid-template-rows:auto 1fr; }
+.game-active #active-heroes { gap:8px; margin-top:8px; }
+.game-active #active-heroes > .card {
+  grid-template-rows:144px minmax(2.2em,1fr) auto auto;
+  padding:7px; gap:3px; align-items:start;
+}
+.game-active #active-heroes .card img {
+  width:100%; max-width:144px; max-height:100%; align-self:center; justify-self:center; height:auto; aspect-ratio:1; margin:0; object-fit:contain;
+}
+.game-active #active-heroes > .card > h3 {
+  font-size:.95rem; line-height:1.16; min-height:2.2em; margin:0;
+}
+.game-active #active-heroes .card .muted { margin:0; }
+.game-active #active-heroes .card button { min-height:28px; padding:3px 8px; }
+.game-active .deck-controls { min-width:0; align-self:start; }
+.game-active .deck-controls .controls { margin-top:7px; }
+.game-active .deck-controls .controls:has(> button[hidden]) { display:none; }
+.game-active .turn-deck #physical-reveal { margin-top:7px; }
+/* Revealed cards form a horizontal strip, independent of battlefield rows. */
+.game-active #revealed {
+  display:flex; flex-wrap:nowrap; align-items:stretch; gap:8px;
+  min-width:0; overflow-x:auto; margin:0; min-height:144px;
+  scrollbar-width:thin;
+}
+.game-active #revealed:empty { display:none; }
+.game-active #revealed .card {
+  --art-width:96px;
+  flex:0 0 calc(var(--art-width) + 142px); display:flex; align-items:stretch;
+  padding:4px 8px 4px 4px; gap:7px; min-width:0;
+}
+.game-active #revealed .reveal-art {
+  flex:0 0 var(--art-width); min-width:0; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.game-active #revealed .reveal-art img {
+  display:block; width:100%; height:auto; max-height:100%; object-fit:contain;
+}
+.game-active #revealed .reveal-info {
+  flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:4px;
+  padding-block:3px; overflow-wrap:anywhere;
+}
+.game-active #revealed .reveal-info h3 { font-size:.88rem; }
+.game-active #revealed .reveal-info p { font-size:.75rem; margin:0; }
+.game-active #revealed .reveal-info button { margin-top:auto; padding:4px; font-size:.8rem; }
+/* Smaller fixed-height artwork lets the battlefield fit more cards per row. */
+.game-active #field { grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr)); }
+.game-active #field .card { grid-template-rows:minmax(2.15em,auto) 142px auto 1fr; }
+.game-active #field .card > img,
+.game-active #field .card > h3 + p { height:142px; width:100%; object-fit:contain; }
+.game-active #field .card.tapped > img {
+  width:142px; max-width:100%; justify-self:center;
+  transform:rotate(90deg); transform-origin:center;
+}
+.game-active #field .card .controls { align-content:start; gap:4px; }
+.game-active #field .card .controls > button:last-child { flex-basis:100%; }
+.game-active #field .card > h3 { overflow-wrap:anywhere; line-height:1.15; }
+.game-active #field .card > .muted { margin:0; }
+.game-active main > details { margin-top:10px; }
+@media(min-width:1101px) {
+  .game-active main { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; align-items:start; }
+  .game-active .table-top { grid-column:1/-1; margin:0; align-items:stretch; }
+  .game-active .table-top.heroes-locked { grid-template-columns:repeat(12,minmax(0,1fr)); }
+  .game-active .table-top .hero-panel { grid-column:span 4; }
+  .game-active .table-top .turn-deck { grid-column:span 8; }
+  .game-active .stack { display:contents; }
+  .game-active .stack > section { grid-column:1/-1; }
+  .game-active .stack > details, .game-active main > details { margin:0; min-width:0; }
+  .game-active .stack > details[open], .game-active main > details[open] { grid-column:1/-1; }
+  .game-active [aria-labelledby="deck-title"] { display:grid; grid-template-rows:auto 1fr; grid-template-columns:minmax(0,1fr); }
+  .game-active .deck-body { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:12px; margin-top:5px; align-items:stretch; }
+  .game-active .deck-controls { align-self:center; }
+  @supports (height:1cqh) {
+    .game-active #revealed { container-type:size; }
+    .game-active #revealed .card { --art-width:calc((100cqh - 10px) * 0.718); }
+  }
+  .game-active .deck-body:not(:has(#revealed:not(:empty))) { grid-template-columns:1fr; }
+  .game-active .turn { grid-template-columns:minmax(0,1fr) minmax(220px,30%); align-items:start; }
+}
+@media(max-width:1100px) {
+  .game-active .table-top.heroes-locked { grid-template-columns:minmax(0,1fr); }
+  .game-active .table-top .hero-panel, .game-active .table-top .turn-deck { grid-column:1/-1; }
+  .game-active #active-heroes { grid-template-columns:repeat(3,minmax(0,195px)); }
+  .game-active .turn-life { padding-left:0; }
+  .game-active #revealed:not(:empty) { margin-top:8px; }
+}
+@media(max-width:480px) {
+  .game-active #active-heroes > .card { grid-template-rows:108px minmax(2.2em,1fr) auto auto; padding:5px; }
+  .game-active #active-heroes .card img { max-width:108px; }
+  .game-active #active-heroes .card h3 { font-size:.85rem; }
+}
+.game-active .panel-heading { flex:1 1 0; min-width:0; color:var(--muted); font-size:.875rem; line-height:1.45; }
+.game-active .panel-heading h2 { display:inline; color:var(--ink); }
+.game-active .panel-heading + span { white-space:nowrap; }
+@media(max-width:650px) { .game-active .panel-heading { flex-basis:100%; } }
 </style>
 </head>
 <body>
@@ -186,9 +322,10 @@ header { text-align: center; }
 <details class="panel hero-panel" open><summary>Heroes <span class="collapsed-hero-count" id="collapsed-hero-count">0 Heroes selected</span></summary>
 <div class="hero-grid hero-active" id="active-heroes" aria-label="Selected Hero cards"></div>
 <p class="muted" id="no-heroes">No heroes selected.</p></details>
+<div class="turn-deck" id="turn-deck">
 <section class="panel turn" aria-labelledby="turn-title">
 <div>
-<h2 id="turn-title"></h2><p class="muted" id="turn-note"></p>
+<div class="panel-heading"><h2 id="turn-title"></h2><span aria-hidden="true"> - </span><span class="muted" id="turn-note"></span></div>
 <div class="controls">
 <button class="primary" data-action="next" id="next"></button>
 <button data-action="undo" id="undo">Undo</button>
@@ -200,31 +337,36 @@ header { text-align: center; }
 <div id="players"></div>
 </div>
 </section>
-</div>
-<div class="stack">
 <section class="panel" aria-labelledby="deck-title">
-<div class="row between"><h2 id="deck-title">Challenge deck</h2><span class="muted" id="deck-count" aria-live="polite"></span></div>
-<p class="muted" id="deck-note"></p>
-<div class="controls" style="margin-top:10px"><button data-action="reveal" id="reveal">Reveal top card</button></div>
+<div class="row between"><div class="panel-heading"><h2 id="deck-title">Challenge deck</h2><span aria-hidden="true"> - </span><span class="muted" id="deck-note"></span></div><span class="muted" id="deck-count" aria-live="polite"></span></div>
+<div class="deck-body"><div class="deck-controls">
+
+<div class="controls"><button data-action="reveal" id="reveal">Reveal top card</button></div>
 <form id="physical-reveal" class="row">
 <button type="submit" id="record-reveal">Reveal random card</button>
 </form>
+</div>
 <div class="cards" id="revealed" aria-label="Revealed cards"></div>
+</div>
 </section>
+</div>
+</div>
+<div class="stack">
+
 <section class="panel" aria-labelledby="field-title">
-<div class="row between"><h2 id="field-title">Xenagos’s battlefield</h2><span class="revelers" id="revelers"></span></div>
-<p id="boss-note" class="muted" aria-live="polite"></p>
+<div class="row between"><div class="panel-heading"><h2 id="field-title">Xenagos’s battlefield</h2><span aria-hidden="true"> - </span><span id="boss-note" class="muted" aria-live="polite"></span></div><span class="revelers" id="revelers"></span></div>
+
 <div class="cards" id="field"></div>
 </section>
-<details class="panel" open>
+<details class="panel">
 <summary>Graveyard <span class="muted" id="grave-count"></span></summary>
 <div id="grave"></div>
 </details>
-<details class="panel" open>
+<details class="panel">
 <summary>Battle log</summary>
 <ol id="log" class="log"></ol>
 </details>
-<details id="checklist" class="panel" open><summary>Card gallery and deck counts</summary><div class="cards" id="deck-list"></div></details>
+<details id="checklist" class="panel"><summary>Card gallery and deck counts</summary><div class="cards" id="deck-list"></div></details>
 </div>
 <details class="panel">
 <summary>Challenge quick reference</summary>
@@ -354,10 +496,11 @@ function renderHeroes() {
   const selected = setupOpen ? draftHeroes : (table.heroes ?? []);
   $("hero-count").textContent = selected.length + " of " + heroLimit + " selected · optional";
   const locked = !setupOpen;
+  document.body.classList.toggle("game-active", locked);
   $("setup").hidden = locked;
   document.querySelector(".stack").hidden = !locked;
   document.querySelector(".hero-panel").hidden = !locked;
-  document.querySelector(".turn").hidden = !locked;
+  $("turn-deck").hidden = !locked;
   $("table-top").classList.toggle("heroes-locked", locked);
   $("collapsed-hero-count").textContent = (locked ? selected.length : 0) + " Heroes selected";
   $("no-heroes").hidden = locked && selected.length > 0;
@@ -436,10 +579,12 @@ function render() {
   $("reveal").disabled = remaining === 0;
   $("revealed").replaceChildren(...(table.revealed ?? []).map(card => {
     const tile = element("article", undefined, "card");
-    tile.append(element("h3", card.name));
-    appendArt(tile, card);
-    tile.append(element("p", card.kind, "muted"),
+    const art = element("div", undefined, "reveal-art");
+    const info = element("div", undefined, "reveal-info");
+    appendArt(art, card);
+    info.append(element("h3", card.name), element("p", card.kind, "muted"),
       button(custom ? "Cast" : "Record cast", "cast", card.id, "Record cast of " + card.name));
+    tile.append(art, info);
     return tile;
   }));
   if (table.side === "Xenagos" && custom) {
@@ -692,6 +837,7 @@ $("new-game").addEventListener("submit", event => {
   event.preventDefault();
   if (!setupOpen) return;
   setupOpen = false;
+  for (const panel of document.querySelectorAll(".stack > details, main > details")) panel.open = false;
   change("Ready for the first player turn.", () => {
     table = newTable(Number($("difficulty").value), Number($("start-life").value), draftHeroes);
     table.heroesLocked = true;
