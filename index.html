@@ -599,7 +599,7 @@ function render() {
   $("revelers").textContent = count + (count === 1 ? " Reveler" : " Revelers");
   $("boss-note").innerHTML = bossPresent
     ? (count ? "Xenagos is protected while a Reveler is in play." : "Xenagos is vulnerable. Resolve his departure at the table.")
-    : "Xenagos has left the battlefield. <strong>The players win.</strong>";
+    : "Xenagos has left the battlefield. <strong>The players win!</strong>";
 
   $("field").replaceChildren(...table.field.map(card => {
     const tile = element("article", undefined, "card " + card.kind + (card.tapped ? " tapped" : ""));
