@@ -574,7 +574,7 @@ function render() {
   }
   $("deck-note").textContent = custom
     ? "Reveal cards from the shuffled deck, then cast them in the order you choose."
-    : "Reveal a random remaining card here, then take that card from your physical deck and resolve it at the table.";
+    : "Reveal a random remaining card here.";
   $("reveal").hidden = !custom;
   $("reveal").disabled = remaining === 0;
   $("revealed").replaceChildren(...(table.revealed ?? []).map(card => {
